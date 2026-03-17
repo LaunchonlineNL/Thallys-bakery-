@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thally's Bakery & Partyverhuur – Nijmegen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS VARIABELEN / KLEURENPALET
+    =========================== */
+    :root {
+      --roze:       #F2C4C4;
+      --roze-donker:#D98C8C;
+      --goud:       #C9973A;
+      --goud-licht: #F0D9A8;
+      --creme:      #FAF5EE;
+      --creme-donker:#F0E8D8;
+      --bruin:      #5C3D2E;
+      --bruin-licht:#8C6246;
+      --wit:        #FFFFFF;
+      --tekst:      #3A2A1E;
+      --tekst-licht:#7A6555;
+
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(92,61,46,0.10);
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--creme);
+      color: var(--tekst);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===========================
+       NAVIGATIE
+    =========================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--wit);
+      border-bottom: 1px solid var(--creme-donker);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      box-shadow: 0 2px 12px rgba(92,61,46,0.07);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--bruin);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .nav-logo span { color: var(--goud); font-style: italic; }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--tekst-licht);
+      letter-spacing: 0.02em;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { color: var(--goud); border-bottom-color: var(--goud); }
+    .nav-cta {
+      background: var(--goud);
+      color: var(--wit) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      border-bottom: none !important;
+    }
+    .nav-cta:hover { background: var(--bruin) !important; color: var(--wit) !important; border-bottom: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--bruin);
+      border-radius: 2px;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0; right: 0;
+      background: var(--wit);
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--creme-donker);
+      z-index: 99;
+      box-shadow: 0 8px 20px rgba(92,61,46,0.10);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--tekst);
+      display: block;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--creme-donker);
+    }
+    .mobile-menu a:hover { color: var(--goud); }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero {
+      background: linear-gradient(135deg, var(--creme) 0%, var(--goud-licht) 50%, var(--roze) 100%);
+      padding: 80px 5% 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 85vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(242,196,196,0.5) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--wit);
+      border: 1px solid var(--roze-donker);
+      color: var(--bruin-licht);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 1.2rem;
+    }
+    .hero-badge::before { content: '🎂'; font-size: 0.9rem; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      color: var(--bruin);
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--goud);
+    }
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--tekst-licht);
+      margin-bottom: 1.6rem;
+      max-width: 420px;
+      font-weight: 300;
+    }
+    .hero-stars {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.875rem;
+      color: var(--tekst-licht);
+    }
+    .stars { color: var(--goud); letter-spacing: 2px; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--goud);
+      color: var(--wit);
+      padding: 0.85rem 2rem;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: 1rem;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--bruin); color: var(--wit); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--bruin);
+      padding: 0.85rem 2rem;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: 1rem;
+      border: 2px solid var(--bruin);
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--bruin); color: var(--wit); }
+
+    .hero-image {
+      background: var(--roze);
+      border-radius: 24px 80px 24px 80px;
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--bruin-licht);
+      font-family: var(--font-display);
+      text-align: center;
+      padding: 2rem;
+      line-height: 1.5;
+      border: 3px solid rgba(201,151,58,0.25);
+      max-width: 420px;
+      justify-self: center;
+    }
+
+    /* Decoratieve blobs */
+    .hero-decor {
+      position: absolute;
+      bottom: -40px; left: 40%;
+      font-size: 120px;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===========================
+       DIENSTEN STRIP
+    =========================== */
+    .diensten-strip {
+      background: var(--bruin);
+      padding: 1.2rem 5%;
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .strip-item {
+      color: var(--goud-licht);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .strip-item span { font-size: 1.1rem; }
+
+    /* ===========================
+       SECTIES ALGEMEEN
+    =========================== */
+    section { padding: 90px 5%; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--goud);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--bruin);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--tekst-licht);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    /* ===========================
+       OVER ONS
+    =========================== */
+    .over-ons {
+      background: var(--wit);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .over-image-wrap {
+      position: relative;
+    }
+    .over-image {
+      background: var(--goud-licht);
+      border-radius: 20px 80px 20px 80px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--bruin-licht);
+      font-family: var(--font-display);
+      text-align: center;
+      padding: 2rem;
+      line-height: 1.6;
+      border: 3px solid rgba(201,151,58,0.2);
+    }
+    .over-badge {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      background: var(--bruin);
+      color: var(--goud-licht);
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      font-family: var(--font-display);
+      box-shadow: var(--shadow);
+    }
+    .over-badge strong { display: block; font-size: 1.8rem; color: var(--goud); }
+    .over-badge span { font-size: 0.75rem; font-weight: 300; font-family: var(--font-body); }
+    .over-text p { color: var(--tekst-licht); margin-bottom: 1rem; font-weight: 300; line-height: 1.8; }
+    .over-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .highlight-card {
+      background: var(--creme);
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--goud);
+    }
+    .highlight-card .icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .highlight-card strong { display: block; font-size: 0.875rem; color: var(--bruin); font-weight: 500; }
+    .highlight-card span { font-size: 0.8rem; color: var(--tekst-licht); }
+
+    /* ===========================
+       DIENSTEN
+    =========================== */
+    .diensten { background: var(--creme); }
+    .diensten-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .dienst-card {
+      background: var(--wit);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--roze);
+    }
+    .dienst-card:nth-child(2) { border-top-color: var(--goud); }
+    .dienst-card:nth-child(3) { border-top-color: var(--roze-donker); }
+    .dienst-card:nth-child(4) { border-top-color: var(--bruin-licht); }
+    .dienst-card:nth-child(5) { border-top-color: var(--goud); }
+    .dienst-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .dienst-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--bruin);
+      margin-bottom: 0.6rem;
+    }
+    .dienst-card p {
+      font-size: 0.875rem;
+      color: var(--tekst-licht);
+      margin-bottom: 1.2rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .dienst-prijs {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--goud);
+      background: var(--goud-licht);
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 99px;
+    }
+
+    /* ===========================
+       REVIEWS
+    =========================== */
+    .reviews { background: var(--bruin); }
+    .reviews .section-label { color: var(--goud-licht); opacity: 0.7; }
+    .reviews .section-title { color: var(--wit); }
+    .reviews .section-sub { color: rgba(255,255,255,0.6); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+    .review-stars { color: var(--goud); font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--goud);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--bruin);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.875rem; color: var(--wit); font-weight: 500; }
+    .review-date { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    /* ===========================
+       GALERIJ
+    =========================== */
+    .galerij { background: var(--creme-donker); }
+    .galerij-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .foto-placeholder {
+      background: var(--roze);
+      border-radius: var(--radius);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--bruin-licht);
+      font-family: var(--font-display);
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    .foto-placeholder:nth-child(1) { background: var(--roze); grid-row: span 2; aspect-ratio: unset; }
+    .foto-placeholder:nth-child(2),
+    .foto-placeholder:nth-child(3) { background: var(--goud-licht); }
+    .foto-placeholder:nth-child(4) { background: var(--creme); border: 2px dashed var(--roze-donker); }
+    .foto-placeholder:nth-child(5) { background: var(--roze); }
+    .foto-placeholder:nth-child(6) { background: var(--goud-licht); }
+    .foto-icon { font-size: 2rem; }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    .contact { background: var(--wit); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--bruin);
+      margin-bottom: 1.5rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: var(--creme);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid var(--creme-donker);
+    }
+    .contact-item-text strong { display: block; font-size: 0.8rem; color: var(--tekst-licht); font-weight: 500; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-item-text span { font-size: 0.95rem; color: var(--tekst); }
+    .openingstijden { margin-top: 2rem; }
+    .openingstijden h4 { font-family: var(--font-display); font-size: 1rem; color: var(--bruin); margin-bottom: 0.8rem; }
+    .tijden-rij { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--creme-donker); font-size: 0.875rem; }
+    .tijden-rij:last-child { border-bottom: none; }
+    .tijden-rij span:first-child { color: var(--tekst-licht); }
+    .tijden-rij span:last-child { font-weight: 500; color: var(--tekst); }
+    .gesloten { color: var(--roze-donker) !important; }
+
+    /* Formulier */
+    .contact-form { background: var(--creme); padding: 2.5rem; border-radius: 20px; }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--bruin);
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--tekst-licht); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--creme-donker);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--tekst);
+      background: var(--wit);
+      outline: none;
+      min-height: 44px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--goud); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-form {
+      width: 100%;
+      background: var(--goud);
+      color: var(--wit);
+      padding: 0.95rem 2rem;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      min-height: 48px;
+    }
+    .btn-form:hover { background: var(--bruin); }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--tekst);
+      padding: 3.5rem 5% 2rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.4rem; color: var(--wit); margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.7; font-weight: 300; max-width: 280px; }
+    .footer-col h4 { color: var(--goud-licht); font-family: var(--font-display); font-size: 1rem; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li { font-size: 0.875rem; }
+    .footer-col ul a { color: rgba(255,255,255,0.55); }
+    .footer-col ul a:hover { color: var(--goud-licht); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-social a:hover { background: var(--goud); color: var(--wit); }
+
+    /* ===========================
+       RESPONSIVE — TABLET (≤900px)
+    =========================== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+        padding: 60px 5% 70px;
+      }
+      .hero-tagline, .hero-badge { margin-left: auto; margin-right: auto; }
+      .hero-stars { justify-content: center; }
+      .hero-buttons { justify-content: center; }
+      .hero-image { margin: 0 auto; max-width: 320px; }
+      .hero::before { display: none; }
+
+      .over-ons { grid-template-columns: 1fr; gap: 3rem; }
+      .over-image-wrap { max-width: 360px; margin: 0 auto; }
+      .over-badge { bottom: -14px; right: -10px; }
+
+      .diensten-grid { grid-template-columns: 1fr 1fr; }
+
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+
+      .galerij-grid { grid-template-columns: 1fr 1fr; }
+      .foto-placeholder:nth-child(1) { grid-row: unset; aspect-ratio: 1; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: span 2; }
+
+      .over-highlights { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ===========================
+       RESPONSIVE — MOBIEL (≤480px)
+    =========================== */
+    @media (max-width: 480px) {
+      section { padding: 60px 4%; }
+
+      .hero { padding: 50px 4% 60px; }
+      .hero h1 { font-size: 2rem; }
+
+      .diensten-strip { gap: 1.2rem; padding: 1rem 4%; }
+      .strip-item { font-size: 0.78rem; }
+
+      .diensten-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .galerij-grid { grid-template-columns: 1fr 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: unset; }
+
+      .over-highlights { grid-template-columns: 1fr; }
+
+      .btn-primary, .btn-secondary { padding: 0.8rem 1.4rem; font-size: 0.95rem; }
+
+      .nav-logo { font-size: 1.05rem; }
+
+      .contact-form { padding: 1.5rem; }
+    }
+
+    /* Kleine schermen 360px */
+    @media (max-width: 380px) {
+      .hero h1 { font-size: 1.75rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+      .diensten-strip { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================
+     NAVIGATIE
+======================== -->
+<nav>
+  <div class="nav-logo">Thally's <span>Bakery</span> & Partyverhuur</div>
+  <ul class="nav-links">
+    <li><a href="#over">Over ons</a></li>
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#galerij">Galerij</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu openen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#over" onclick="closeMenu()">Over ons</a></li>
+    <li><a href="#diensten" onclick="closeMenu()">Diensten</a></li>
+    <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+    <li><a href="#galerij" onclick="closeMenu()">Galerij</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ========================
+     HERO
+======================== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Nijmegen's feestspecialist</div>
+    <h1>Taarten, feest<em>verhuur</em><br>& veel plezier</h1>
+    <p class="hero-tagline">
+      Van handgemaakte taarten en cupcakes tot een complete feestopstelling — 
+      Thally's regelt alles voor jouw perfecte feestdag.
+    </p>
+    <div class="hero-stars">
+      <span class="stars">★★★★★</span>
+      <span>Geliefd door blije klanten in Nijmegen</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Vraag een offerte aan</a>
+      <a href="#diensten" class="btn-secondary">Bekijk diensten</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    📸<br><br>[ Foto van eigenaar / sfeerfoto taarten & decoraties ]
+  </div>
+  <div class="hero-decor">🎂</div>
+</section>
+
+<!-- ========================
+     DIENSTEN STRIP
+======================== -->
+<div class="diensten-strip">
+  <div class="strip-item"><span>🍰</span> Taarten & Cupcakes</div>
+  <div class="strip-item"><span>🍧</span> IJswagen op locatie</div>
+  <div class="strip-item"><span>🍯</span> Stroopwafelkraam</div>
+  <div class="strip-item"><span>🥳</span> Partyverhuur</div>
+  <div class="strip-item"><span>🎈</span> Ballondecoratie</div>
+</div>
+
+<!-- ========================
+     OVER ONS
+======================== -->
+<section class="over-ons" id="over">
+  <div class="over-image-wrap">
+    <div class="over-image">
+      📸<br><br>[ Foto van eigenaar Thally ]
+    </div>
+    <div class="over-badge">
+      <strong>100%</strong>
+      <span>Handgemaakt<br>& op maat</span>
+    </div>
+  </div>
+  <div class="over-text">
+    <div class="section-label">Over ons</div>
+    <h2 class="section-title">Het verhaal achter Thally's</h2>
+    <p>
+      Thally's Bakery & Partyverhuur is een bruisend Nijmeegs bedrijf waar passie voor bakken en feesten samenkomen. 
+      Of je nu een verjaardagstaart op maat zoekt, de ijswagen wil huren voor jouw tuinfeest, 
+      of een complete feestopstelling nodig hebt — hier vind je het allemaal onder één dak.
+    </p>
+    <p>
+      Met liefde voor detail en een vlotte service helpen wij jou om van elk feestje een onvergetelijk moment te maken. 
+      Van kleine vieringen thuis tot grotere evenementen — Thally's staat voor je klaar.
+    </p>
+    <p>
+      Actief in Nijmegen en omgeving, met een persoonlijke aanpak en een scherp oog voor 
+      wat jouw feestje nét even bijzonderder maakt.
+    </p>
+    <div class="over-highlights">
+      <div class="highlight-card">
+        <div class="icon">🎂</div>
+        <strong>Handgemaakte taarten</strong>
+        <span>Volledig op maat, elke gelegenheid</span>
+      </div>
+      <div class="highlight-card">
+        <div class="icon">🚚</div>
+        <strong>Op locatie</strong>
+        <span>IJswagen & kraam komen naar jou</span>
+      </div>
+      <div class="highlight-card">
+        <div class="icon">🎈</div>
+        <strong>Ballondecoraties</strong>
+        <span>Bogen, pilaren & cijferballonnen</span>
+      </div>
+      <div class="highlight-card">
+        <div class="icon">🥳</div>
+        <strong>Verhuur</strong>
+        <span>Alles voor een geslaagd feest</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     DIENSTEN
+======================== -->
+<section class="diensten" id="diensten">
+  <div class="section-label">Wat wij doen</div>
+  <h2 class="section-title">Onze diensten</h2>
+  <p class="section-sub">Van zoet tot feestelijk — wij hebben alles voor jouw perfecte dag.</p>
+  <div class="diensten-grid">
+    <div class="dienst-card">
+      <div class="dienst-icon">🍰</div>
+      <h3>Taarten & Sweets</h3>
+      <p>Handgemaakte taarten en cupcakes op maat voor elke gelegenheid. Verjaardagen, bruiloften, babyshowers — jouw wensen zijn ons uitgangspunt.</p>
+      <span class="dienst-prijs">Vanaf €[ prijs invullen ]</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon">🍧</div>
+      <h3>IJswagen op locatie</h3>
+      <p>Verras jouw gasten met een sfeervolle ijswagen rechtstreeks op jouw feestlocatie. Ideaal voor tuinfeesten, bedrijfsevenementen en schoolfeesten.</p>
+      <span class="dienst-prijs">Op aanvraag</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon">🍯</div>
+      <h3>Stroopwafelkraam</h3>
+      <p>Een authentieke stroopwafelkraam die elke bijeenkomst gezellig maakt. Vers en warm, rechtstreeks van de kraam naar jouw gasten.</p>
+      <span class="dienst-prijs">Op aanvraag</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon">🥳</div>
+      <h3>Partyverhuur</h3>
+      <p>Verhuur van feestmaterialen voor groot en klein. Tafels, stoelen, decoraties — wij zorgen dat jij niets tekortkomt voor jouw feest.</p>
+      <span class="dienst-prijs">Vanaf €[ prijs invullen ]</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon">🎈</div>
+      <h3>Ballondecoratie</h3>
+      <p>Professionele ballondecoraties die elke ruimte omtoveren. Van ballonbogen tot lichtcijfers — wij maken jouw feest compleet met kleur en sfeer.</p>
+      <span class="dienst-prijs">Vanaf €[ prijs invullen ]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     REVIEWS
+======================== -->
+<section class="reviews" id="reviews">
+  <div class="section-label">Wat klanten zeggen</div>
+  <h2 class="section-title" style="color:var(--wit)">Blije klanten in Nijmegen</h2>
+  <p class="section-sub">Lees wat anderen over ons zeggen.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "De ballondecoraties waren geweldig! Precies wat ik in gedachten had — kleurrijk, feestelijk en heel snel geplaatst. Zeker voor herhaling vatbaar!"
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sandra V.</div>
+          <div class="review-date">Facebook review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "De ijswagen was een absolute hit op ons tuinfeest. Iedereen stond in de rij! Thally is super vriendelijk en denkt goed mee. Aanrader!"
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Marieke D.</div>
+          <div class="review-date">Facebook review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "Prachtige verjaardagstaart gekregen, precies zoals ik gevraagd had. Lekker, mooi én snel geleverd. Top service!"
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Roos B.</div>
+          <div class="review-date">Facebook review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     GALERIJ
+======================== -->
+<section class="galerij" id="galerij">
+  <div class="section-label">Ons werk</div>
+  <h2 class="section-title">Blikje in onze creaties</h2>
+  <p class="section-sub">Elke taart, decoratie en feestopstelling is een uniek stukje vakmanschap.</p>
+  <div class="galerij-grid">
+    <div class="foto-placeholder">
+      <div class="foto-icon">📸</div>
+      [ Foto 1 — grote sfeerfoto ]
+    </div>
+    <div class="foto-placeholder">
+      <div class="foto-icon">🎂</div>
+      [ Foto 2 — taart/cupcakes ]
+    </div>
+    <div class="foto-placeholder">
+      <div class="foto-icon">🎈</div>
+      [ Foto 3 — ballondecoratie ]
+    </div>
+    <div class="foto-placeholder">
+      <div class="foto-icon">🍧</div>
+      [ Foto 4 — ijswagen ]
+    </div>
+    <div class="foto-placeholder">
+      <div class="foto-icon">🍯</div>
+      [ Foto 5 — stroopwafelkraam ]
+    </div>
+    <div class="foto-placeholder">
+      <div class="foto-icon">🥳</div>
+      [ Foto 6 — partyverhuur opstelling ]
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     CONTACT
+======================== -->
+<section class="contact" id="contact">
+  <div class="section-label">Neem contact op</div>
+  <h2 class="section-title">Laten we jouw feest plannen</h2>
+  <p class="section-sub">Heb je een vraag of wil je een offerte? Stuur ons een berichtje — we reageren snel!</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Onze gegevens</h3>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Adres</strong>
+          <span>Nijmegen, [ Exact adres invullen ]</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Telefoon</strong>
+          <span>+31 6 14444740</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>E-mail</strong>
+          <span>thally@hotmail.nl</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📘</div>
+        <div class="contact-item-text">
+          <strong>Social media</strong>
+          <span>Facebook: Thally's Bakery & partyverhuur</span>
+        </div>
+      </div>
+      <div class="openingstijden">
+        <h4>Bereikbaarheid</h4>
+        <div class="tijden-rij"><span>Maandag – Vrijdag</span><span>[ Tijden invullen ]</span></div>
+        <div class="tijden-rij"><span>Zaterdag</span><span>[ Tijden invullen ]</span></div>
+        <div class="tijden-rij"><span>Zondag</span><span class="gesloten">[ Tijden invullen ]</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Stuur een bericht</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="naam">Naam</label>
+          <input type="text" id="naam" placeholder="Jouw naam" />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="jouw@email.nl" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="telefoon">Telefoonnummer</label>
+        <input type="tel" id="telefoon" placeholder="06 - xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="dienst">Dienst</label>
+        <select id="dienst">
+          <option value="">Kies een dienst...</option>
+          <option>Taart of cupcakes</option>
+          <option>IJswagen op locatie</option>
+          <option>Stroopwafelkraam</option>
+          <option>Partyverhuur</option>
+          <option>Ballondecoratie</option>
+          <option>Meerdere diensten</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bericht">Bericht</label>
+        <textarea id="bericht" placeholder="Vertel ons over jouw feest — datum, locatie, aantal gasten..."></textarea>
+      </div>
+      <button class="btn-form" type="button">Stuur mijn aanvraag 🎉</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     FOOTER
+======================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Thally's <span>Bakery</span></div>
+      <p>Jouw feestspecialist in Nijmegen voor taarten, ijswagen, stroopwafelkraam, ballondecoraties en partyverhuur. Samen maken we van elk feest een onvergetelijk moment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="#diensten">Taarten & Cupcakes</a></li>
+        <li><a href="#diensten">IJswagen verhuur</a></li>
+        <li><a href="#diensten">Stroopwafelkraam</a></li>
+        <li><a href="#diensten">Partyverhuur</a></li>
+        <li><a href="#diensten">Ballondecoratie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>+31 6 14444740</li>
+        <li>thally@hotmail.nl</li>
+        <li>Nijmegen</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Thally's Bakery & Partyverhuur · Nijmegen</span>
+    <div class="footer-social">
+      <a href="#" title="Facebook">📘</a>
+      <a href="#" title="Instagram">📸</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.querySelector('.hamburger');
+    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
